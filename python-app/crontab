@@ -1,0 +1,14 @@
+# Use a known PATH so cron can find poetry and python
+PATH=/root/.local/bin:/usr/local/bin:/usr/bin:/bin
+SHELL=/bin/bash
+
+# ┌───────────── minute (0 - 59)
+# │ ┌─────────── hour (0 - 23)
+# │ │ ┌───────── day of month (1 - 31)
+# │ │ │ ┌─────── month (1 - 12)
+# │ │ │ │ ┌───── day of week (0 - 7) (Sunday=0 or 7)
+# │ │ │ │ │
+# * * * * *  command to execute
+
+# Every minute: run the script via Poetry (demonstrates Poetry in the path)
+*/5 * * * * cd /app && poetry run python -m app.main >> /var/log/cron.log 2>&1

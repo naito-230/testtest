@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  pythonapp:
+    build:
+      context: ./python-app
+    container_name: poetry-cron-sample
+    environment:
+      - TZ=Asia/Tokyo
+    volumes:
+      - ./data:/data
+    # Keep the container's logs easy to see in `docker compose logs -f`
+    restart: unless-stopped

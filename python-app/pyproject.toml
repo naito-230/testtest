@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "poetry-cron-sample"
+version = "0.1.0"
+description = "Sample project: Docker + Poetry + cron, runs a periodic Python job."
+authors = ["Your Name <you@example.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.12"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
